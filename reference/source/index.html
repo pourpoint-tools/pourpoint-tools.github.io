@@ -1504,16 +1504,18 @@ hydrological selection rather than rebuilding it from source primitives.</p>
                 <code>cache</code>
             </td>
             <td>
-                  <code><span title="bool">bool</span></code>
+                  <code><span title="bool">bool</span> | <span title="typing.Literal">Literal</span>[&#39;auto&#39;]</code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Retain acquired original bytes and metadata on disk across lifetimes.
-Disabling this does not disable bounded in-memory reuse.</p>
+                <p>Persistent disk caching mode: <code>"auto"</code> (default) enables disk caching
+for remote sources (HTTP, HTTPS, S3) and disables it for local
+filesystem paths; <code>True</code> or <code>False</code> forces caching on or off.
+Disabling disk caching does not disable bounded in-memory reuse.</p>
               </div>
             </td>
             <td>
-                  <code>True</code>
+                  <code>&#39;auto&#39;</code>
             </td>
           </tr>
           <tr class="doc-section-item">
@@ -1545,8 +1547,9 @@ platforms (falling back to <code>~/.cache/pourpoint</code>).</p>
             <td>
               <div class="doc-md-description">
                 <p>Require the cached manifest snapshot and cached content without network
-access. Requires caching; missing content raises rather than returning
-incomplete results.</p>
+access. Requires caching to be active (pass <code>cache=True</code> for local
+paths since <code>"auto"</code> disables local disk caching). Missing content
+raises rather than returning incomplete results.</p>
               </div>
             </td>
             <td>

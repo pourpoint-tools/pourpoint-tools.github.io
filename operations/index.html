@@ -1067,35 +1067,47 @@ Expected failures have a <code>None</code> slot and a durable <code>BatchIssue</
 integrity and unexpected programming failures raise instead of becoming issues.
 Single-target <code>OperationError</code> exposes the same <code>code</code> and <code>reason</code>.</p>
 <p><code>n_jobs=1</code> executes sequentially. Positive bounds and <code>-1</code> (available CPUs) use
-bounded threads with one independent fabric context per worker chunk. Contexts
-are reused across that chunk, never shared between worker threads. They use the
-same persistent cache and verify the same manifest snapshot. Parent <code>fabric.stats</code>
-includes worker requests, received payload bytes and cache-hit bytes. Concurrent
-first requests may duplicate acquisitions; this is not a single-flight cache.
-The number of simultaneous results and raster arrays grows with worker count.</p>
-<p>Explicit batch selection can feed <code>refine(fabric=fabric, subbasins=selection)</code>
-without regenerating identity. Existing failures remain failures.</p>
+bounded threads pulling dynamically from a target queue, with one independent
+fabric context per worker. Contexts are reused across that worker's targets,
+never shared between worker threads. They use the same persistent cache and
+verify the same manifest snapshot. Parent <code>fabric.stats</code> includes worker
+requests, received payload bytes and cache-hit bytes. Concurrent first requests
+may duplicate acquisitions; this is not a single-flight cache. The number of
+simultaneous results and raster arrays grows with worker count.</p>
+<p>Explicit batch selection (<code>BatchResult[SelectionResult]</code>) or an unrefined
+delineation batch (<code>BatchResult[DelineationResult]</code>) can feed
+<code>refine(fabric=fabric, subbasins=...)</code> without regenerating identity. Single-call
+<code>refine</code>, <code>merge</code>, and <code>select_rivers</code> also compose directly with
+<code>SelectionResult</code>, unrefined <code>DelineationResult</code>, <code>GranularRefinement</code>, and
+<code>FootprintRefinement</code> (reusing <code>.geometry</code> when already materialized); <code>refine</code>
+rejects already-refined <code>DelineationResult</code> inputs. Existing failures remain
+failures.</p>
 <h2 id="rivers-and-snapping">Rivers and snapping</h2>
-<p>River level defaults independently to 1. <code>select_rivers</code> clips to the combined
-footprint, not each constituent unit. <code>include_downstream=True</code> follows supplied
-directed edges through splits and reconvergence. For a boundary inside a feature,
-its downstream suffix is retained. Source orientation or exactly matching supplied
-endpoint-node coordinates establish direction; ambiguous geometry raises
-<code>rivers.ambiguous_direction</code> rather than inventing flow. Source features,
-attributes, relationships and nodes survive clipping. Their endpoints are not
-reclassified as natural outlets.</p>
+<p>River level defaults independently to 1. <code>select_rivers</code> accepts polygonal
+geometries, sub-basins/contributions, collections, or selection/delineation/refinement
+results and clips to the combined footprint, not each constituent unit.
+<code>include_downstream=True</code> follows supplied directed edges through splits and
+reconvergence. For a boundary inside a feature, its downstream suffix is retained.
+Source orientation or exactly matching supplied endpoint-node coordinates establish
+direction; ambiguous geometry raises <code>rivers.ambiguous_direction</code> rather than
+inventing flow. Source features, attributes, relationships and nodes survive
+clipping. Their endpoints are not reclassified as natural outlets.</p>
 <p><code>snap</code> minimizes WGS84 ground distance to supplied straight longitude/latitude
-stream segments. It uses 64 golden-section iterations per segment, plus endpoints
-and exact on-segment checks; this is a local stream-segment numerical method, not
-a global optimizer for globe-spanning linework. Split antimeridian crossings before
-calling. Radius is metres and <code>delineate</code> defaults it to 100 when snapping is
-requested. Snapping and raster outlet adjustment are separate operations.</p>
+stream segments using conservative bounding-box pruning, dynamic bound
+tightening, bbox-gated on-segment checks, and 64 golden-section iterations per
+surviving candidate segment; this is a local stream-segment numerical method,
+not a global optimizer for globe-spanning linework. Split antimeridian crossings
+before calling. Radius is metres and <code>delineate</code> defaults it to 100 when
+snapping is requested, validating and indexing streams once across a batch.
+Snapping and raster outlet adjustment are separate operations.</p>
 <h2 id="portable-output">Portable output</h2>
 <p><code>QGISBundle</code> writes a new folder containing <code>watershed.qgz</code>, <code>vectors.gpkg</code> and
-GeoTIFFs. It refuses to overwrite an existing folder. Project references are relative;
-move the whole folder together. Raw vector geometries require an explicit <code>crs=</code>.
-<code>add_result</code> includes available outputs only, with per-target groups and issues.
-It does not merge or trace rivers implicitly.</p>
+GeoTIFFs (with <code>BIGTIFF="IF_SAFER"</code>). It refuses to overwrite an existing
+folder. Project references are relative; move the whole folder together. Raw
+vector geometries require an explicit <code>crs=</code>. <code>add_result</code> includes available
+outputs only (including both <code>subbasins</code> and <code>watershed</code> for <code>GranularRefinement</code>
+and merged <code>DelineationResult</code>), deduplicating shared target group names and
+recording per-target issues. It does not merge or trace rivers implicitly.</p>
 <p>Each refined target receives one native-grid direction/accumulation pair, masked
 to the whole vector delineation. Direction values retain their source encoding,
 not the normalized codes used internally for tracing. Values outside the mask or
@@ -1105,15 +1117,20 @@ export adds no source fetches; export inside the fabric context remains the supp
 workflow. Memory includes these arrays for every retained refinement result.</p>
 <p>GeoPackage features expose ordinary scalar attributes. Rich values, exact Arrow
 types/nulls and field/schema metadata remain lossless Arrow IPC stream blobs in
-<code>source_arrow</code>, keyed by layer and source row or relationship kind. Use
-<code>pyarrow.ipc.open_stream(payload).read_all()</code> to read them. <code>source_metadata</code> keeps
-attribute-column mappings and source declarations; colliding scalar names receive
-<code>source_</code> prefixes. <code>result_metadata</code> retains target provenance, WGS84 target WKB
-and JSON-encoded <code>UpstreamCoverage</code> diagnostics across <code>SelectionResult</code>,
-<code>DelineationResult</code>, <code>GranularRefinement</code> and <code>FootprintRefinement</code> exports. <code>river_connections</code> exposes directed supplied relations as
-ordinary rows, alongside lossless relationship and node tables. Target identity
-columns are separate from source IDs. Original source geometry remains in Arrow
-provenance even where a displayed feature is clipped.</p>
+<code>source_arrow</code>, stored collectively per layer (<code>kind="features"</code> for vector layers
+and <code>kind="nodes"</code> for supplied river nodes, aligned with layer row order when
+backed by one schema or mapped per <code>fid</code>/node index in <code>source_metadata</code> when
+mixed schemas occur) alongside <code>"relationships"</code> and <code>"node_relationships"</code>. Use
+<code>pyarrow.ipc.open_stream(payload).read_all()</code> (reconcatenating ordered <code>part</code>
+segments when split across SQLite row limits) to read them. <code>source_metadata</code>
+keeps attribute-column mappings, stream-to-row mappings, and source
+declarations; colliding scalar names receive <code>source_</code> prefixes. <code>result_metadata</code>
+retains target provenance, WGS84 target WKB and JSON-encoded <code>UpstreamCoverage</code>
+diagnostics across <code>SelectionResult</code>, <code>DelineationResult</code>, <code>GranularRefinement</code>
+and <code>FootprintRefinement</code> exports. <code>river_connections</code> exposes directed supplied
+relations as ordinary rows, alongside lossless relationship and node tables.
+Target identity columns are separate from source IDs. Original source geometry
+remains in Arrow provenance even where a displayed feature is clipped.</p>
 <p>Exports retain GRIT's CC BY-NC 4.0 terms, attribution and source caveats. The code
 license does not grant different rights to data or exported results.</p>
 

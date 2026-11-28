@@ -997,10 +997,14 @@ closure. A fabric instance is not a concurrent-query service.</p>
 <p>Vector targets use WGS84 longitude/latitude, in that order. Native raster outputs
 retain their own CRS and affine transform. Snapping radius is in metres; the
 refinement window is measured in native cells.</p>
-<p>The optional <code>cache_dir</code> selects a persistent byte-range cache. With the default
-cache enabled, the first manifest snapshot is retained. Use a new cache directory
-to adopt another publication deliberately. <code>offline=True</code> replays acquired ranges;
-a partial cache cannot answer requests for data it never acquired.</p>
+<p>Caching defaults to <code>cache="auto"</code>, which enables the persistent byte-range cache
+for remote (<code>http</code>, <code>https</code>, <code>s3</code>) locations and leaves local paths uncached
+unless <code>cache=True</code> is passed (<code>offline=True</code> on a local path requires
+<code>cache=True</code>). The optional <code>cache_dir</code> selects a persistent directory. With
+caching active, the first manifest snapshot is retained; use a new cache
+directory to adopt another publication deliberately. <code>offline=True</code> replays
+acquired ranges; a partial cache cannot answer requests for data it never
+acquired.</p>
 <p>See <a href="../runtime/">runtime access</a> for cache, transport and identity guarantees and
 <a href="../operations/">operations</a> for selection and failure semantics. The generated
 <a href="../reference/operations/">core API</a> documents supported calls and returned values.</p>

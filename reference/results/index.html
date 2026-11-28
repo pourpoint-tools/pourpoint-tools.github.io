@@ -2920,6 +2920,18 @@ source identity and attributes. Geometries use EPSG:4326.</p>
             </td>
           </tr>
           <tr class="doc-section-item">
+            <td><code><span title="pourpoint.GranularRefinement.geometry">geometry</span></code></td>
+            <td>
+                  <code><span title="shapely.geometry.Polygon">Polygon</span> | <span title="shapely.geometry.MultiPolygon">MultiPolygon</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Dissolved watershed boundary in EPSG:4326, topologically equivalent to
+merging <code>subbasins</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
             <td><code><span title="pourpoint.GranularRefinement.outlet_cell">outlet_cell</span></code></td>
             <td>
                   <code><a class="autorefs autorefs-internal" title="pourpoint.OutletCell
@@ -3046,7 +3058,7 @@ does not recertify the raster output.</p>
       </thead>
       <tbody>
           <tr class="doc-section-item">
-            <td><code><span title="pourpoint.FootprintRefinement.footprint">footprint</span></code></td>
+            <td><code><span title="pourpoint.FootprintRefinement.geometry">geometry</span></code></td>
             <td>
                   <code><span title="shapely.geometry.Polygon">Polygon</span> | <span title="shapely.geometry.MultiPolygon">MultiPolygon</span></code>
             </td>

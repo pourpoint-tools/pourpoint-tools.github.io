@@ -1329,7 +1329,8 @@ each call. Duplicate geometries remain independent targets.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p><code>selection.invalid_target</code> for invalid geometry,
+                <p><code>selection.invalid_target</code> for invalid geometry or non-finite /
+out-of-range coordinates,
 <code>selection.no_coverage</code> for a nonempty target without coverage,
 <code>selection.connectivity_unavailable</code> for unsupplied connectivity,
 <code>selection.incomplete_coverage</code> when visited units have positive cuts,
@@ -1708,14 +1709,15 @@ describes the selected vector closure, not raster completeness.</p>
 
 
 <h2 id="pourpoint.refine" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">pourpoint</span><span class="o">.</span><span class="n">refine</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">fabric</span><span class="p">:</span> <span class="n">HydroFabric</span><span class="p">,</span> <span class="n">target</span><span class="p">:</span> <span class="n">Point</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">subbasins</span><span class="p">:</span> <span class="n">SelectionResult</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Subbasin</span><span class="p">]</span> <span class="o">|</span> <span class="n">BatchResult</span><span class="p">[</span><span class="n">SelectionResult</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">footprint</span><span class="p">:</span> <span class="n">BaseGeometry</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">window_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span> <span class="n">n_jobs</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">GranularRefinement</span> <span class="o">|</span> <span class="n">FootprintRefinement</span> <span class="o">|</span> <span class="n">BatchResult</span><span class="p">[</span><span class="n">GranularRefinement</span><span class="p">]</span></code>
+            <code class="highlight language-python"><span class="n">pourpoint</span><span class="o">.</span><span class="n">refine</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">fabric</span><span class="p">:</span> <span class="n">HydroFabric</span><span class="p">,</span> <span class="n">target</span><span class="p">:</span> <span class="n">BaseGeometry</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">subbasins</span><span class="p">:</span> <span class="n">SelectionResult</span> <span class="o">|</span> <span class="n">DelineationResult</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Subbasin</span><span class="p">]</span> <span class="o">|</span> <span class="n">BatchResult</span><span class="p">[</span><span class="n">SelectionResult</span><span class="p">]</span> <span class="o">|</span> <span class="n">BatchResult</span><span class="p">[</span><span class="n">DelineationResult</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">footprint</span><span class="p">:</span> <span class="n">BaseGeometry</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">window_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span> <span class="n">n_jobs</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">GranularRefinement</span> <span class="o">|</span> <span class="n">FootprintRefinement</span> <span class="o">|</span> <span class="n">BatchResult</span><span class="p">[</span><span class="n">GranularRefinement</span><span class="p">]</span></code>
 
 </h2>
           <div class="doc-overloads">
 <div class="doc-signature highlight"><pre><span></span><code><span class="nf">refine</span><span class="p">(</span>
     <span class="o">*</span><span class="p">,</span>
     <span class="n">fabric</span><span class="p">:</span> <span class="n">HydroFabric</span><span class="p">,</span>
-    <span class="n">subbasins</span><span class="p">:</span> <span class="n">BatchResult</span><span class="p">[</span><span class="n">SelectionResult</span><span class="p">],</span>
+    <span class="n">subbasins</span><span class="p">:</span> <span class="n">BatchResult</span><span class="p">[</span><span class="n">SelectionResult</span><span class="p">]</span>
+    <span class="o">|</span> <span class="n">BatchResult</span><span class="p">[</span><span class="n">DelineationResult</span><span class="p">],</span>
     <span class="n">target</span><span class="p">:</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">footprint</span><span class="p">:</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">window_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span>
@@ -1724,8 +1726,17 @@ describes the selected vector closure, not raster completeness.</p>
 </code></pre></div><div class="doc-signature highlight"><pre><span></span><code><span class="nf">refine</span><span class="p">(</span>
     <span class="o">*</span><span class="p">,</span>
     <span class="n">fabric</span><span class="p">:</span> <span class="n">HydroFabric</span><span class="p">,</span>
+    <span class="n">subbasins</span><span class="p">:</span> <span class="n">SelectionResult</span> <span class="o">|</span> <span class="n">DelineationResult</span><span class="p">,</span>
+    <span class="n">target</span><span class="p">:</span> <span class="n">BaseGeometry</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">footprint</span><span class="p">:</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">window_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span>
+    <span class="n">n_jobs</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">GranularRefinement</span>
+</code></pre></div><div class="doc-signature highlight"><pre><span></span><code><span class="nf">refine</span><span class="p">(</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">fabric</span><span class="p">:</span> <span class="n">HydroFabric</span><span class="p">,</span>
     <span class="n">target</span><span class="p">:</span> <span class="n">Point</span><span class="p">,</span>
-    <span class="n">subbasins</span><span class="p">:</span> <span class="n">SelectionResult</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Subbasin</span><span class="p">],</span>
+    <span class="n">subbasins</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Subbasin</span><span class="p">],</span>
     <span class="n">footprint</span><span class="p">:</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">window_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span>
     <span class="n">n_jobs</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
@@ -1779,12 +1790,14 @@ describes the selected vector closure, not raster completeness.</p>
                 <code>target</code>
             </td>
             <td>
-                  <code><span title="shapely.geometry.Point">Point</span> | None</code>
+                  <code><span title="shapely.geometry.base.BaseGeometry">BaseGeometry</span> | None</code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Nonempty point in EPSG:4326 covered by the mask. Omit for a selection
-batch, which carries its own target geometries.</p>
+                <p>Nonempty point in EPSG:4326 covered by the mask. Optional when
+<code>subbasins</code> is a <code>SelectionResult</code> or unrefined <code>DelineationResult</code>,
+defaulting to the result's post-snap <code>.target</code>. Omit for a batch,
+which carries per-target geometries.</p>
               </div>
             </td>
             <td>
@@ -1801,7 +1814,12 @@ batch, which carries its own target geometries.</p>
 
   
       dataclass
-   (pourpoint.results.SelectionResult)" href="../results/#pourpoint.SelectionResult">SelectionResult</a> | <span title="collections.abc.Sequence">Sequence</span>[<a class="autorefs autorefs-internal" title="pourpoint.Subbasin
+   (pourpoint.results.SelectionResult)" href="../results/#pourpoint.SelectionResult">SelectionResult</a> | <a class="autorefs autorefs-internal" title="pourpoint.DelineationResult
+
+
+  
+      dataclass
+   (pourpoint.results.DelineationResult)" href="../results/#pourpoint.DelineationResult">DelineationResult</a> | <span title="collections.abc.Sequence">Sequence</span>[<a class="autorefs autorefs-internal" title="pourpoint.Subbasin
 
 
   
@@ -1816,17 +1834,28 @@ batch, which carries its own target geometries.</p>
 
   
       dataclass
-   (pourpoint.results.SelectionResult)" href="../results/#pourpoint.SelectionResult">SelectionResult</a>] | None</code>
+   (pourpoint.results.SelectionResult)" href="../results/#pourpoint.SelectionResult">SelectionResult</a>] | <a class="autorefs autorefs-internal" title="pourpoint.BatchResult
+
+
+  
+      dataclass
+   (pourpoint.results.BatchResult)" href="../results/#pourpoint.BatchResult">BatchResult</a>[<a class="autorefs autorefs-internal" title="pourpoint.DelineationResult
+
+
+  
+      dataclass
+   (pourpoint.results.DelineationResult)" href="../results/#pourpoint.DelineationResult">DelineationResult</a>] | None</code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>A <code>SelectionResult</code>, whole source units forming one mask, or a
-selection <code>BatchResult</code>. Mutually exclusive with <code>footprint</code>.
-Passing a <code>SelectionResult</code> or selection batch preserves its
+                <p>A <code>SelectionResult</code>, an unrefined <code>DelineationResult</code>, whole source
+units forming one mask, or a batch of selection or unrefined delineation
+results. Mutually exclusive with <code>footprint</code>. Passing a
+<code>SelectionResult</code>, unrefined <code>DelineationResult</code>, or batch preserves its
 source-network <code>UpstreamCoverage</code> diagnostics on the refined output;
 manually supplied sub-basins receive <code>status="not_assessed"</code>. Batch
 identity, order and prior issues are preserved; failed slots are not
-retried.</p>
+retried. Already-refined <code>DelineationResult</code> inputs are rejected.</p>
               </div>
             </td>
             <td>
@@ -1948,11 +1977,13 @@ mask; merging granular contributions yields the footprint result.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p><code>refinement.point_required</code> for a nonpoint or empty point geometry,
+                <p><code>refinement.point_required</code> for a nonpoint, empty, or non-finite point
+geometry,
 <code>refinement.empty_mask</code> for an empty or nonpolygon mask,
 <code>refinement.outside_mask</code> when the point is not covered,
 <code>refinement.missing_rasters</code> for an absent raster pair,
-<code>refinement.no_coverage</code> for inadequate raster coverage, or
+<code>refinement.no_coverage</code> for inadequate raster coverage or
+out-of-bounds geographic mask extents, or
 <code>refinement.no_outlet</code> when the local search has no valid masked cell.
 Batches retain these failures as issues with None slots.</p>
               </div>
@@ -1964,8 +1995,9 @@ Batches retain these failures as issues with None slots.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Invalid window/worker count or mutually incompatible mask arguments.
-Integrity and unexpected errors also propagate, including in batches.</p>
+                <p>Invalid window/worker count, mutually incompatible mask arguments, or an
+already-refined <code>DelineationResult</code>. Integrity and unexpected errors
+also propagate, including in batches.</p>
               </div>
             </td>
           </tr>
@@ -1975,8 +2007,8 @@ Integrity and unexpected errors also propagate, including in batches.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>A single call omits <code>target</code>, or a batch slot is not a
-<code>SelectionResult</code>.</p>
+                <p>A raw sub-basin/footprint call omits <code>target</code>, or a batch slot is not
+a <code>SelectionResult</code> or <code>DelineationResult</code>.</p>
               </div>
             </td>
           </tr>
@@ -2008,15 +2040,13 @@ operations and export within the fabric context.</p>
 
 
 <h2 id="pourpoint.merge" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">pourpoint</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">subbasins</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">BasinPart</span><span class="p">]</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="n">BasinPart</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="n">Polygon</span> <span class="o">|</span> <span class="n">MultiPolygon</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="n">Polygon</span> <span class="o">|</span> <span class="n">MultiPolygon</span><span class="p">]</span></code>
+            <code class="highlight language-python"><span class="n">pourpoint</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">subbasins</span><span class="p">:</span> <span class="n">MergeInput</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">MergeInput</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Polygon</span> <span class="o">|</span> <span class="n">MultiPolygon</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="n">Polygon</span> <span class="o">|</span> <span class="n">MultiPolygon</span><span class="p">]</span></code>
 
 </h2>
           <div class="doc-overloads">
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">merge</span><span class="p">(</span>
-    <span class="o">*</span><span class="p">,</span> <span class="n">subbasins</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">BasinPart</span><span class="p">]</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Polygon</span> <span class="o">|</span> <span class="n">MultiPolygon</span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">merge</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">subbasins</span><span class="p">:</span> <span class="n">MergeInput</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Polygon</span> <span class="o">|</span> <span class="n">MultiPolygon</span>
 </code></pre></div><div class="doc-signature highlight"><pre><span></span><code><span class="nf">merge</span><span class="p">(</span>
-    <span class="o">*</span><span class="p">,</span> <span class="n">subbasins</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="n">BasinPart</span><span class="p">]]</span>
+    <span class="o">*</span><span class="p">,</span> <span class="n">subbasins</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">MergeInput</span><span class="p">]</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Polygon</span> <span class="o">|</span> <span class="n">MultiPolygon</span><span class="p">]</span>
 </code></pre></div>          </div>
 
@@ -2042,12 +2072,15 @@ operations and export within the fabric context.</p>
                 <code>subbasins</code>
             </td>
             <td>
-                  <code><span title="collections.abc.Sequence">Sequence</span>[<span title="pourpoint.refinement.BasinPart">BasinPart</span>] | <span title="collections.abc.Sequence">Sequence</span>[<span title="collections.abc.Sequence">Sequence</span>[<span title="pourpoint.refinement.BasinPart">BasinPart</span>]]</code>
+                  <code><span title="pourpoint.refinement.MergeInput">MergeInput</span> | <span title="collections.abc.Sequence">Sequence</span>[<span title="pourpoint.refinement.MergeInput">MergeInput</span>]</code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Whole units or contributions forming one footprint, or nested groups
-representing independent footprints. Geometries use EPSG:4326.</p>
+                <p>A <code>SelectionResult</code>, <code>DelineationResult</code>, <code>GranularRefinement</code>,
+<code>FootprintRefinement</code>, whole units or contributions forming one
+footprint, or a sequence of those groups representing independent
+footprints. Geometries use EPSG:4326. When a result already carries its
+merged <code>.geometry</code>, it is returned directly without recomputation.</p>
               </div>
             </td>
             <td>
@@ -2073,10 +2106,11 @@ representing independent footprints. Geometries use EPSG:4326.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Polygonal union for one group; an ordered list of unions for nested
-groups. An empty outer input returns an empty Polygon, not a list.
-Empty inner groups produce empty Polygons. No source attributes are
-aggregated, and no source access or geometry repair is performed.</p>
+                <p>Polygonal union for one group or result; an ordered list of unions for
+a sequence of groups. An empty outer sequence returns an empty Polygon,
+not a list. Empty inner groups produce empty Polygons. No source
+attributes are aggregated, and no source access or geometry repair is
+performed.</p>
               </div>
             </td>
           </tr>
@@ -2086,12 +2120,13 @@ aggregated, and no source access or geometry repair is performed.</p>
 
 <details class="note" open>
   <summary>Notes</summary>
-  <p>Large inputs are unioned in bounded groups, using retained HFX physical
-addresses when available. Grouping does not change the input sequence or
-source values. Union workspaces are serialized across threads in this
-process, with up to two group unions active within a workspace. This bounds
-simultaneous decoding and union work, not retained caller inputs, outputs
-or total process memory. Independent processes have independent bounds.</p>
+  <p>Large inputs exceeding 5,000 parts are unioned in bounded groups using
+retained HFX physical addresses when available, inside a process-wide
+serialized workspace with up to two group unions active at a time. Single
+valid parts and small groups up to 5,000 parts execute without workspace
+serialization. This bounds simultaneous large decoding and union work, not
+retained caller inputs, outputs or total process memory. Independent
+processes have independent bounds.</p>
 </details>
 
     </div>
@@ -2250,7 +2285,7 @@ neither infers a network nor selects a raster outlet cell.</p>
 
 
 <h2 id="pourpoint.select_rivers" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">pourpoint</span><span class="o">.</span><span class="n">select_rivers</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">fabric</span><span class="p">:</span> <span class="n">HydroFabric</span><span class="p">,</span> <span class="n">target</span><span class="p">:</span> <span class="n">BaseGeometry</span> <span class="o">|</span> <span class="n">Subbasin</span> <span class="o">|</span> <span class="n">SubbasinContribution</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Subbasin</span> <span class="o">|</span> <span class="n">SubbasinContribution</span><span class="p">],</span> <span class="n">level</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">include_downstream</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RiverNetwork</span></code>
+            <code class="highlight language-python"><span class="n">pourpoint</span><span class="o">.</span><span class="n">select_rivers</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">fabric</span><span class="p">:</span> <span class="n">HydroFabric</span><span class="p">,</span> <span class="n">target</span><span class="p">:</span> <span class="n">RiverTarget</span><span class="p">,</span> <span class="n">level</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">include_downstream</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RiverNetwork</span></code>
 
 </h2>
 
@@ -2292,33 +2327,15 @@ neither infers a network nor selects a raster outlet cell.</p>
                 <code>target</code>
             </td>
             <td>
-                  <code><span title="shapely.geometry.base.BaseGeometry">BaseGeometry</span> | <a class="autorefs autorefs-internal" title="pourpoint.Subbasin
-
-
-  
-      dataclass
-   (pourpoint.features.Subbasin)" href="../results/#pourpoint.Subbasin">Subbasin</a> | <a class="autorefs autorefs-internal" title="pourpoint.SubbasinContribution
-
-
-  
-      dataclass
-   (pourpoint.refinement.SubbasinContribution)" href="../results/#pourpoint.SubbasinContribution">SubbasinContribution</a> | <span title="collections.abc.Sequence">Sequence</span>[<a class="autorefs autorefs-internal" title="pourpoint.Subbasin
-
-
-  
-      dataclass
-   (pourpoint.features.Subbasin)" href="../results/#pourpoint.Subbasin">Subbasin</a> | <a class="autorefs autorefs-internal" title="pourpoint.SubbasinContribution
-
-
-  
-      dataclass
-   (pourpoint.refinement.SubbasinContribution)" href="../results/#pourpoint.SubbasinContribution">SubbasinContribution</a>]</code>
+                  <code><span title="pourpoint.rivers.RiverTarget">RiverTarget</span></code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>EPSG:4326 polygonal geometry, sub-basin/contribution, or collection of
-parts forming one footprint. Internal part boundaries do not limit flow;
-this collection is not a batch of independent targets.</p>
+                <p>EPSG:4326 polygonal geometry, sub-basin/contribution, collection of
+parts forming one footprint, or a <code>SelectionResult</code>, <code>DelineationResult</code>,
+<code>GranularRefinement</code>, or <code>FootprintRefinement</code>. Reuses already
+materialized <code>.geometry</code> when present. Internal part boundaries do not
+limit flow; this collection is not a batch of independent targets.</p>
               </div>
             </td>
             <td>
@@ -2412,6 +2429,8 @@ results survive closure.</p>
             <td>
               <div class="doc-md-description">
                 <p><code>rivers.unavailable</code> when the river family is absent;
+<code>rivers.invalid_target</code> when the target footprint is invalid or has
+non-finite or out-of-range coordinates;
 <code>rivers.connectivity_unavailable</code> when extension needs a missing
 <code>downstream_ids</code> column in supplied relationship data;
 <code>rivers.ambiguous_direction</code> when a partial
@@ -2439,6 +2458,16 @@ or no matching rivers. Missing referenced source IDs also raise.</p>
                 <p>Invalid level, nonpolygonal nonempty footprint, or downstream flow
 crossing river levels. Integrity errors propagate rather than producing
 a partial network.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="TypeError">TypeError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Nonboolean <code>include_downstream</code>.</p>
               </div>
             </td>
           </tr>
@@ -2485,13 +2514,16 @@ fabric context; current raster subsets already contain materialized arrays.</p>
 <p>Scalar source fields become ordinary vector columns. Reserved-name collisions
 gain <code>source_</code> prefixes; <code>source_metadata.attribute_columns</code> records names.
 Rich values, original WKB and Arrow schemas/metadata are losslessly retained
-as IPC streams in <code>source_arrow</code>. Each <code>stream_id</code> identifies one source
-table, including distinct node records. Concatenate its <code>payload</code> values
-in ascending <code>part</code> order before opening the IPC stream. Small streams
-occupy one row. Parts are byte segments, not independent IPC streams.
-Individual geometry and ordinary attribute values must still fit SQLite's
-value/row limits; segmentation removes the aggregate source-IPC limit only.
-Result locations are WGS84 WKB in
+as collective IPC streams in <code>source_arrow</code> (<code>kind="features"</code> for
+vector layers and <code>kind="nodes"</code> for supplied river nodes). Each
+<code>stream_id</code> identifies one table aligned with layer row order when one
+schema backs the layer, or recorded per-<code>fid</code> in <code>source_metadata</code>
+(<code>feature_streams</code> / <code>node_streams</code>) when mixed backing schemas occur.
+Concatenate its <code>payload</code> values in ascending <code>part</code> order before opening
+the IPC stream. Small streams occupy one row. Parts are byte segments, not
+independent IPC streams. Individual geometry and ordinary attribute values
+must still fit SQLite's value/row limits; segmentation removes the aggregate
+source-IPC limit only. Result locations are WGS84 WKB in
 <code>result_metadata</code>, alongside provenance and JSON-encoded
 <code>UpstreamCoverage</code> diagnostics; these are not extra map layers.</p>
 </details>
@@ -2744,10 +2776,12 @@ unrelated corners of the rectangular window.</p>
 <code>GranularRefinement</code> or <code>FootprintRefinement</code>) or its batch
 container. Each batch target gets its named group and retained
 identity; failures go into <code>target_issues</code> without fabricated
-features. Available outputs include sub-basins, merged footprint,
+features. Available outputs include sub-basins, merged footprint
+(including retained <code>watershed</code> geometry for <code>GranularRefinement</code>),
 outlined native-CRS outlet cell and one raster pair per refined
 target. Overlapping targets may duplicate pixels. Granular
-refinement is not silently merged into another layer.</p>
+refinement is exported with both <code>subbasins</code> and its retained
+<code>watershed</code> boundary with no implicit merging during export.</p>
               </div>
             </td>
             <td>
